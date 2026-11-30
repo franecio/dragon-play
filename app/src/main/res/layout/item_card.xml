@@ -15,6 +15,14 @@
         android:layout_height="150dp"
         android:background="@drawable/bg_cover">
 
+        <ImageView
+            android:id="@+id/cover"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:scaleType="centerCrop"
+            android:alpha="0"
+            android:contentDescription="@null" />
+
         <TextView
             android:id="@+id/initials"
             android:layout_width="wrap_content"
@@ -53,6 +61,17 @@
             android:textColor="#FFFFFF"
             android:textSize="17sp"
             android:background="#99000000" />
+
+        <ProgressBar
+            android:id="@+id/progress"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="match_parent"
+            android:layout_height="4dp"
+            android:layout_gravity="bottom"
+            android:max="1000"
+            android:progress="0"
+            android:progressTint="@color/dragon_red"
+            android:visibility="gone" />
     </FrameLayout>
 
     <TextView

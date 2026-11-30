@@ -35,11 +35,13 @@ class MainActivity : AppCompatActivity() {
         val type: String?,
         val label: String,
         val favorites: Boolean = false,
-        val mine: Boolean = false
+        val mine: Boolean = false,
+        val history: Boolean = false
     )
 
     private val tabList = listOf(
         Tab(null, "TUDO"),
+        Tab(null, "CONTINUAR", history = true),
         Tab("movie", "FILMES"),
         Tab("series", "SÉRIES"),
         Tab("anime", "ANIMES"),
@@ -47,6 +49,7 @@ class MainActivity : AppCompatActivity() {
         Tab(null, "FAVORITOS", favorites = true),
         Tab(null, "MINHA MÍDIA", mine = true)
     )
+    private lateinit var coverLoader: CoverLoader
     private var selected = 0
     private var chipViews = mutableListOf<TextView>()
     private var addDialog: Dialog? = null
@@ -72,6 +75,7 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
         store = CatalogStore(this)
+        coverLoader = CoverLoader(this)
         grid = findViewById(R.id.grid)
         empty = findViewById(R.id.empty)
         tabs = findViewById(R.id.tabs)
@@ -82,6 +86,8 @@ class MainActivity : AppCompatActivity() {
         adapter = CardAdapter(
             emptyList(),
             { id -> store.isFavorite(id) },
+            { id -> store.progressFraction(id) },
+            coverLoader,
             { item -> openDetail(item) },
             { item ->
                 store.toggleFavorite(item.id)
@@ -99,6 +105,17 @@ class MainActivity : AppCompatActivity() {
         })
         findViewById<Button>(R.id.addBtn).setOnClickListener { openAddDialog() }
         reload()
+        syncCatalog()
+    }
+
+    /** Atualiza o catálogo público do GitHub em segundo plano; falha silenciosa. */
+    private fun syncCatalog() {
+        Thread {
+            val text = RemoteCatalog.fetch()
+            if (!text.isNullOrBlank() && store.saveRemote(text)) {
+                runOnUiThread { reload() }
+            }
+        }.apply { isDaemon = true }.start()
     }
 
     private fun buildTabs() {
@@ -148,7 +165,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun reload() {
         val tab = tabList[selected]
-        val list = store.query(tab.type, search.text.toString(), tab.favorites, tab.mine)
+        val list = store.query(
+            tab.type,
+            search.text.toString(),
+            tab.favorites,
+            tab.mine,
+            tab.history
+        )
         adapter.submit(list)
         empty.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
         grid.post {

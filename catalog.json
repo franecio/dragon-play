@@ -1,0 +1,110 @@
+[
+  {
+    "id": "cloud-bbb-hd",
+    "title": "Big Buck Bunny — HD aberto",
+    "type": "movie",
+    "source": "Blender Open Movies · CC-BY",
+    "url": "https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4",
+    "desc": "Curta de animação aberto da Blender Foundation, reproduzível direto no app.",
+    "web": false
+  },
+  {
+    "id": "cloud-elephants",
+    "title": "Elephants Dream — HD aberto",
+    "type": "movie",
+    "source": "Blender Open Movies · CC-BY",
+    "url": "https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4",
+    "desc": "Primeiro filme aberto da Blender Foundation (2006), ficção surreal.",
+    "web": false
+  },
+  {
+    "id": "cloud-sintel-hd",
+    "title": "Sintel — HD aberto",
+    "type": "movie",
+    "source": "Blender Open Movies · CC-BY",
+    "url": "https://archive.org/download/Sintel/sintel-2048-surround.mp4",
+    "desc": "Fantasia aberta da Blender Foundation (2010), com áudio surround.",
+    "web": false
+  },
+  {
+    "id": "cloud-blender-trailer",
+    "title": "Blender — Trailer 1080p",
+    "type": "movie",
+    "source": "Blender Open Movies · CC-BY",
+    "url": "https://download.blender.org/peach/trailer/trailer_1080p.mov",
+    "desc": "Trailer oficial em 1080p do curta aberto Big Buck Bunny.",
+    "web": false
+  },
+  {
+    "id": "cloud-sintel-trailer",
+    "title": "Sintel — Trailer 720p",
+    "type": "movie",
+    "source": "Blender Open Movies · CC-BY",
+    "url": "https://download.blender.org/durian/trailer/sintel_trailer-720p.mp4",
+    "desc": "Trailer oficial do filme aberto Sintel em alta definição.",
+    "web": false
+  },
+  {
+    "id": "cloud-feature-films",
+    "title": "Cinema em domínio público",
+    "type": "movie",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/feature_films",
+    "desc": "Coleção de filmes em domínio público. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "cloud-hls-demo",
+    "title": "Teste HLS adaptativo",
+    "type": "series",
+    "source": "Stream público de teste",
+    "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "desc": "Fluxo HLS para validar o player em TV box e celular.",
+    "web": false
+  },
+  {
+    "id": "cloud-tubi-live",
+    "title": "TV ao vivo grátis — Tubi",
+    "type": "series",
+    "source": "Tubi",
+    "url": "https://tubitv.com/live",
+    "desc": "Canais ao vivo licenciados, gratuitos com anúncios. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "cloud-tubi-series",
+    "title": "Séries grátis — Tubi",
+    "type": "series",
+    "source": "Tubi",
+    "url": "https://tubitv.com/series",
+    "desc": "Séries licenciadas com anúncios. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "cloud-sherlock",
+    "title": "Sherlock Holmes — leitura no app",
+    "type": "novel",
+    "source": "Conan Doyle · Domínio público",
+    "url": "https://raw.githubusercontent.com/GITenberg/The-Adventures-of-Sherlock-Holmes_1661/master/1661.txt",
+    "desc": "Coletânea de contos em domínio público, leitura direta no app.",
+    "web": false
+  },
+  {
+    "id": "cloud-alice",
+    "title": "Alice no País das Maravilhas",
+    "type": "novel",
+    "source": "Lewis Carroll · Domínio público",
+    "url": "https://raw.githubusercontent.com/GITenberg/Alice-s-Adventures-in-Wonderland_11/master/11-0.txt",
+    "desc": "Clássico de 1865 em domínio público, leitura direta no app.",
+    "web": false
+  },
+  {
+    "id": "cloud-pride",
+    "title": "Orgulho e Preconceito",
+    "type": "novel",
+    "source": "Jane Austen · Domínio público",
+    "url": "https://raw.githubusercontent.com/GITenberg/Pride-and-Prejudice_1342/master/1342.txt",
+    "desc": "Romance de 1813 em domínio público, leitura direta no app.",
+    "web": false
+  }
+]

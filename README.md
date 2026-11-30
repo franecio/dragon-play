@@ -2,10 +2,12 @@
 
 App Android nativo (Kotlin) para **celular e TV box**, tema preto e vermelho, com:
 
-- Catálogo em abas: **Tudo, Filmes, Séries, Animes, Novels, Favoritos, Minha mídia**
+- Catálogo em abas: **Tudo, Continuar, Filmes, Séries, Animes, Novels, Favoritos, Minha mídia**
 - Player **ExoPlayer/Media3** com MP4, HLS (`.m3u8`), DASH e arquivos locais
 - Leitor de novels **.txt / .epub sem DRM** com ajuste de fonte e retomada de leitura
-- Busca, favoritos e progresso salvo (vídeo e leitura)
+- Busca, favoritos, **histórico “Continuar assistindo”** com barra de progresso
+- Capas reais via iTunes Search, AniList e Open Library, com cache em memória e disco
+- **Sincronização automática** do catálogo público (`catalog.json` neste repo)
 - Adicionar link direto, arquivo do aparelho (SAF) ou página oficial
 - Navegação por **controle remoto/DPAD** na TV box e toque no celular
 - APK universal: Android 5.0+ (minSdk 21), target 34
@@ -23,7 +25,7 @@ seus próprios links/arquivos em **+ ADICIONAR**.
 
 ## Instalar no celular
 
-1. Copie `DragonPlay-1.0.0.apk` para o aparelho.
+1. Copie `DragonPlay-1.1.0.apk` para o aparelho.
 2. Permita “instalar de fontes desconhecidas” para o gerenciador de arquivos.
 3. Abra o APK e instale.
 
@@ -51,9 +53,9 @@ keytool -genkeypair -keystore dragonplay.keystore -alias dragonplay ^
   -keyalg RSA -keysize 2048 -validity 10000 -storepass dragonplay123 -keypass dragonplay123 ^
   -dname "CN=Dragon Play, OU=Dragon, O=Dragon, L=BR, ST=BR, C=BR"
 
-zipalign -f -p 4 app\build\outputs\apk\release\app-release-unsigned.apk DragonPlay-1.0.0.apk
+zipalign -f -p 4 app\build\outputs\apk\release\app-release-unsigned.apk DragonPlay-1.1.0.apk
 apksigner sign --ks dragonplay.keystore --ks-pass pass:dragonplay123 ^
-  --key-pass pass:dragonplay123 --out DragonPlay-1.0.0.apk DragonPlay-1.0.0.apk
+  --key-pass pass:dragonplay123 --out DragonPlay-1.1.0.apk DragonPlay-1.1.0.apk
 ```
 
 Guarde o `dragonplay.keystore`: sem ele você não consegue atualizar o app instalado.
@@ -61,11 +63,13 @@ Guarde o `dragonplay.keystore`: sem ele você não consegue atualizar o app inst
 ## Estrutura
 
 - `app/src/main/java/com/dragon/play/MainActivity.kt` — catálogo, abas, busca, adicionar
-- `CardAdapter.kt` — cards com foco para TV
+- `CardAdapter.kt` — cards com capa, progresso e foco para TV
 - `PlayerActivity.kt` — player Media3 com retomada
 - `ReaderActivity.kt` — leitor de novels
-- `Catalog.kt` — catálogo, favoritos, progresso e itens locais
-- `app/src/main/assets/catalog.json` — catálogo inicial
+- `Catalog.kt` — catálogo, favoritos, progresso, histórico e itens locais
+- `CoverLoader.kt` — capas reais (iTunes/AniList/Open Library) + `RemoteCatalog`
+- `app/src/main/assets/catalog.json` — catálogo embutido
+- `catalog.json` (raiz) — catálogo remoto sincronizado pelo app
 - `res/layout/` — telas e diálogos
 
 ## Como um serviço tipo PHYND funciona

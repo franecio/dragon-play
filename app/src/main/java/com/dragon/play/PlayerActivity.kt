@@ -88,8 +88,12 @@ class PlayerActivity : AppCompatActivity() {
     }
 
     private fun savePosition() {
-        val pos = player?.currentPosition ?: 0L
-        if (mediaId.isNotEmpty() && pos > 0) store.saveProgress(mediaId, pos)
+        val active = player ?: return
+        val pos = active.currentPosition
+        val dur = active.duration
+        if (mediaId.isNotEmpty() && pos > 0) {
+            store.saveProgress(mediaId, pos, if (dur > 0) dur else 0L)
+        }
     }
 
     private fun hideSystemUi() {

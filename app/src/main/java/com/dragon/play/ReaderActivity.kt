@@ -46,7 +46,7 @@ class ReaderActivity : AppCompatActivity() {
             textView.textSize = fontSize
         }
 
-        savedScroll = store.progress(mediaId).toInt()
+        savedScroll = store.scrollY(mediaId)
         load(url)
     }
 
@@ -106,7 +106,7 @@ class ReaderActivity : AppCompatActivity() {
     }
 
     override fun onPause() {
-        store.saveProgress(mediaId, scroll.scrollY.toLong())
+        store.saveScroll(mediaId, scroll.scrollY)
         super.onPause()
     }
 
