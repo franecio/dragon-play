@@ -63,6 +63,7 @@ class MainActivity : AppCompatActivity() {
         Nav(null, "CONTINUAR", history = true),
         Nav("movie", "FILMES"),
         Nav("series", "SÉRIES"),
+        Nav("anime", "ANIMES"),
         Nav(null, "LOJA", group = "EXTRAS", action = "store"),
         Nav(null, "FAVORITOS", favorites = true, group = "BIBLIOTECA"),
         Nav(null, "MINHA MÍDIA", mine = true, group = "BIBLIOTECA")
@@ -507,7 +508,7 @@ class MainActivity : AppCompatActivity() {
         addUrlField = url
 
         val kindsBar = dialog.findViewById<LinearLayout>(R.id.aKinds)
-        val kinds = listOf("movie" to "FILME", "series" to "SÉRIE")
+        val kinds = listOf("movie" to "FILME", "series" to "SÉRIE", "anime" to "ANIME")
         var kind = "movie"
         val kindViews = mutableListOf<TextView>()
 

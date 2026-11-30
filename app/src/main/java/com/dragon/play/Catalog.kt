@@ -19,6 +19,7 @@ data class CatalogItem(
     fun typeLabel(): String = when (type) {
         "movie" -> "FILME"
         "series" -> "SÉRIE"
+        "anime" -> "ANIME"
         else -> "MÍDIA"
     }
 }
@@ -60,9 +61,11 @@ class CatalogStore(private val context: Context) {
         val catalog = readAsset("catalog.json")
         val networks = readAsset("networks.json")
         val free = readAsset("free_catalog.json")
+        val animes = readAsset("animes.json")
         return CatalogJson.parseArray(catalog) +
             CatalogJson.parseArray(networks) +
-            CatalogJson.parseArray(free)
+            CatalogJson.parseArray(free) +
+            CatalogJson.parseArray(animes)
     }
 
     private fun readAsset(name: String): String {
@@ -119,7 +122,7 @@ class CatalogStore(private val context: Context) {
         prefs.edit().putString("favorites", JSONArray(favorites.toList()).toString()).apply()
     }
 
-    private val visibleTypes = setOf("movie", "series")
+    private val visibleTypes = setOf("movie", "series", "anime")
 
     fun all(): List<CatalogItem> =
         (customItems() + extensions.allItems() + remoteItems() + bundled)

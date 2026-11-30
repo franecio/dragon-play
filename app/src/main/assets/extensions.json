@@ -27,6 +27,15 @@
     "count": 5
   },
   {
+    "id": "animes-gratis",
+    "name": "Animes Grátis",
+    "desc": "Crunchyroll, RetroCrush, Tubi, Pluto TV, Muse Asia e Ani-One: animes licenciados e oficiais.",
+    "version": "1.0",
+    "url": "https://raw.githubusercontent.com/franecio/dragon-play/main/extensions/animes-gratis.json",
+    "tags": "animes · oficial · com anúncios",
+    "count": 7
+  },
+  {
     "id": "archive-classicos",
     "name": "Archive Clássicos",
     "desc": "Coleções do Internet Archive: longas, TV clássica e animação em domínio público.",

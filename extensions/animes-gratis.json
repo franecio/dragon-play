@@ -1,0 +1,65 @@
+[
+  {
+    "id": "ext-anime-crunchyroll",
+    "title": "Crunchyroll — animes oficiais",
+    "type": "anime",
+    "source": "Crunchyroll · com anúncios",
+    "url": "https://www.crunchyroll.com/videos/alphabetical",
+    "desc": "Catálogo oficial com seleção gratuita e anúncios.",
+    "web": true
+  },
+  {
+    "id": "ext-anime-retrocrush",
+    "title": "RetroCrush — clássicos",
+    "type": "anime",
+    "source": "RetroCrush · com anúncios",
+    "url": "https://www.retrocrush.tv/",
+    "desc": "Animes clássicos licenciados e gratuitos.",
+    "web": true
+  },
+  {
+    "id": "ext-anime-tubi",
+    "title": "Tubi — animes",
+    "type": "anime",
+    "source": "Tubi · com anúncios",
+    "url": "https://tubitv.com/category/anime",
+    "desc": "Animes licenciados com anúncios.",
+    "web": true
+  },
+  {
+    "id": "ext-anime-pluto",
+    "title": "Pluto TV — canais de anime",
+    "type": "anime",
+    "source": "Pluto TV · com anúncios",
+    "url": "https://pluto.tv/br/",
+    "desc": "Canais de anime licenciados ao vivo.",
+    "web": true
+  },
+  {
+    "id": "ext-anime-museasia",
+    "title": "Muse Asia — YouTube",
+    "type": "anime",
+    "source": "Muse Asia · oficial",
+    "url": "https://www.youtube.com/@MuseAsia",
+    "desc": "Episódios oficiais legendados liberados no YouTube.",
+    "web": true
+  },
+  {
+    "id": "ext-anime-anione",
+    "title": "Ani-One Asia — YouTube",
+    "type": "anime",
+    "source": "Ani-One · oficial",
+    "url": "https://www.youtube.com/@AniOneAsia",
+    "desc": "Episódios oficiais de temporada no YouTube.",
+    "web": true
+  },
+  {
+    "id": "ext-anime-archive",
+    "title": "Internet Archive — anime",
+    "type": "anime",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/anime",
+    "desc": "Coleção de animação japonesa em domínio público.",
+    "web": true
+  }
+]

@@ -113,5 +113,5 @@ class ExtensionStore(private val context: Context) {
 
     fun itemCount(id: String): Int = items(id).size
 
-    private val TYPES = setOf("movie", "series")
+    private val TYPES = setOf("movie", "series", "anime")
 }

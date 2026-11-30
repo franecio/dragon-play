@@ -51,7 +51,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:text="Pacotes de catálogo com filmes e séries. Instale, desinstale e o conteúdo entra na biblioteca."
+        android:text="Pacotes de catálogo com filmes, séries e animes. Instale, desinstale e o conteúdo entra na biblioteca."
         android:textColor="@color/dragon_muted"
         android:textSize="11.5sp" />
 

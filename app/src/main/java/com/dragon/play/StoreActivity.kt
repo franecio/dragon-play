@@ -51,7 +51,7 @@ class StoreActivity : AppCompatActivity() {
     private fun updateStatus() {
         val total = adapter.itemCount
         val on = ext.installedIds().size
-        status.text = "$total extensões · $on instaladas · catálogo só com filmes e séries"
+        status.text = "$total extensões · $on instaladas · filmes, séries e animes"
     }
 
     private fun refresh() {
