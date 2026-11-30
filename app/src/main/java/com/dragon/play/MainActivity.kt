@@ -36,12 +36,14 @@ class MainActivity : AppCompatActivity() {
         val label: String,
         val favorites: Boolean = false,
         val mine: Boolean = false,
-        val history: Boolean = false
+        val history: Boolean = false,
+        val free: Boolean = false
     )
 
     private val tabList = listOf(
         Tab(null, "TUDO"),
         Tab(null, "CONTINUAR", history = true),
+        Tab(null, "GRÁTIS", free = true),
         Tab("rede", "REDES"),
         Tab("movie", "FILMES"),
         Tab("series", "SÉRIES"),
@@ -171,7 +173,8 @@ class MainActivity : AppCompatActivity() {
             search.text.toString(),
             tab.favorites,
             tab.mine,
-            tab.history
+            tab.history,
+            tab.free
         )
         adapter.submit(list)
         empty.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE

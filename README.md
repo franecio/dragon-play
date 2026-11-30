@@ -2,8 +2,9 @@
 
 App Android nativo (Kotlin) para **celular e TV box**, tema preto e vermelho, com:
 
-- Catálogo em abas: **Tudo, Continuar, Redes, Filmes, Séries, Animes, Novels, Favoritos, Minha mídia**
+- Catálogo em abas: **Tudo, Continuar, Grátis, Redes, Filmes, Séries, Animes, Novels, Favoritos, Minha mídia**
 - **REDES**: canais ao vivo, fontes públicas e streams HLS prontos para assistir
+- **GRÁTIS**: 29 títulos licenciados, em domínio público ou com anúncios, num só lugar
 - Player **ExoPlayer/Media3** com MP4, HLS (`.m3u8`), DASH e arquivos locais
 - Leitor de novels **.txt / .epub sem DRM** com ajuste de fonte e retomada de leitura
 - Busca, favoritos, **histórico “Continuar assistindo”** com barra de progresso
@@ -26,7 +27,7 @@ seus próprios links/arquivos em **+ ADICIONAR**.
 
 ## Instalar no celular
 
-1. Copie `DragonPlay-1.2.0.apk` para o aparelho.
+1. Copie `DragonPlay-1.3.0.apk` para o aparelho.
 2. Permita “instalar de fontes desconhecidas” para o gerenciador de arquivos.
 3. Abra o APK e instale.
 
@@ -54,9 +55,9 @@ keytool -genkeypair -keystore dragonplay.keystore -alias dragonplay ^
   -keyalg RSA -keysize 2048 -validity 10000 -storepass dragonplay123 -keypass dragonplay123 ^
   -dname "CN=Dragon Play, OU=Dragon, O=Dragon, L=BR, ST=BR, C=BR"
 
-zipalign -f -p 4 app\build\outputs\apk\release\app-release-unsigned.apk DragonPlay-1.2.0.apk
+zipalign -f -p 4 app\build\outputs\apk\release\app-release-unsigned.apk DragonPlay-1.3.0.apk
 apksigner sign --ks dragonplay.keystore --ks-pass pass:dragonplay123 ^
-  --key-pass pass:dragonplay123 --out DragonPlay-1.2.0.apk DragonPlay-1.2.0.apk
+  --key-pass pass:dragonplay123 --out DragonPlay-1.3.0.apk DragonPlay-1.3.0.apk
 ```
 
 Guarde o `dragonplay.keystore`: sem ele você não consegue atualizar o app instalado.
@@ -71,6 +72,7 @@ Guarde o `dragonplay.keystore`: sem ele você não consegue atualizar o app inst
 - `CoverLoader.kt` — capas reais (Archive/iTunes/AniList/Open Library/favicon) + `RemoteCatalog`
 - `app/src/main/assets/catalog.json` — catálogo embutido
 - `app/src/main/assets/networks.json` — canais, fontes e streams da aba REDES
+- `app/src/main/assets/free_catalog.json` — catálogo da aba GRÁTIS (29 títulos)
 - `catalog.json` (raiz) — catálogo remoto sincronizado pelo app
 - `res/layout/` — telas e diálogos
 

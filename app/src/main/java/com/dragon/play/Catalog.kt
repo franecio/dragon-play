@@ -13,7 +13,8 @@ data class CatalogItem(
     val source: String,
     val desc: String,
     val web: Boolean = false,
-    val custom: Boolean = false
+    val custom: Boolean = false,
+    val free: Boolean = false
 ) {
     fun typeLabel(): String = when (type) {
         "movie" -> "FILME"
@@ -33,7 +34,8 @@ class CatalogStore(private val context: Context) {
     private fun loadBundled(): List<CatalogItem> {
         val catalog = readAsset("catalog.json")
         val networks = readAsset("networks.json")
-        return parseArray(catalog, false) + parseArray(networks, false)
+        val free = readAsset("free_catalog.json")
+        return parseArray(catalog, false) + parseArray(networks, false) + parseArray(free, false)
     }
 
     private fun readAsset(name: String): String {
@@ -62,7 +64,8 @@ class CatalogStore(private val context: Context) {
             source = o.optString("source", "Local"),
             desc = o.optString("desc", ""),
             web = o.optBoolean("web", false),
-            custom = custom
+            custom = custom,
+            free = o.optBoolean("free", false)
         )
     }
 
@@ -119,7 +122,8 @@ class CatalogStore(private val context: Context) {
         text: String,
         favoritesOnly: Boolean,
         mineOnly: Boolean,
-        historyOnly: Boolean = false
+        historyOnly: Boolean = false,
+        freeOnly: Boolean = false
     ): List<CatalogItem> {
         val term = text.trim().lowercase()
         val base = if (historyOnly) continueWatching(200) else all()
@@ -127,9 +131,10 @@ class CatalogStore(private val context: Context) {
             val okType = type == null || item.type == type
             val okFav = !favoritesOnly || favorites.contains(item.id)
             val okMine = !mineOnly || item.custom
+            val okFree = !freeOnly || item.free
             val okText = term.isEmpty() || item.title.lowercase().contains(term) ||
                 item.desc.lowercase().contains(term) || item.source.lowercase().contains(term)
-            okType && okFav && okMine && okText
+            okType && okFav && okMine && okFree && okText
         }
     }
 
