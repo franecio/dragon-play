@@ -1,20 +1,30 @@
-# Dragon Play — filmes, séries, animes e novels
+# Dragon Play — filmes e séries
 
 App Android nativo (Kotlin) para **celular e TV box**, tema preto e vermelho, com:
 
 - Interface com **barra lateral de navegação** (TV box/tablet) e faixa horizontal no celular
 - Seção **CONTINUAR ASSISTINDO** com cards horizontais e barra de progresso
 - Seção **MAIS ASSOCIADOS** por tipo, priorizando favoritos e títulos grátis
-- Menu **só de filmes e séries**: **Início, Continuar, Filmes, Séries, Favoritos, Minha mídia**
-- **REDES** e **GRÁTIS** saíram do menu nesta versão focada (a v1.4 continua disponível)
+- Menu **só de filmes e séries**: **Início, Continuar, Filmes, Séries, Loja, Favoritos, Minha mídia**
+- **Loja de extensões**: pacotes de catálogo (só filmes e séries) que instalam/desinstalam conteúdo
 - Player **ExoPlayer/Media3** com MP4, HLS (`.m3u8`), DASH e arquivos locais
-- Leitor de novels **.txt / .epub sem DRM** com ajuste de fonte e retomada de leitura
 - Busca, favoritos, **histórico “Continuar assistindo”** com barra de progresso
-- Capas reais via Internet Archive, iTunes Search, AniList, Open Library e favicons de sites, com cache em memória e disco
+- Capas reais via Internet Archive, iTunes Search e favicons de sites, com cache em memória e disco
 - **Sincronização automática** do catálogo público (`catalog.json` neste repo)
 - Adicionar link direto, arquivo do aparelho (SAF) ou página oficial
 - Navegação por **controle remoto/DPAD** na TV box e toque no celular
 - APK universal: Android 5.0+ (minSdk 21), target 34
+
+## Loja de extensões
+
+O índice fica em `extensions.json` e os pacotes em `extensions/`. Cada pacote é um JSON
+com itens `movie`/`series`. Na tela **LOJA** você instala, remove e atualiza o índice;
+os itens instalados entram na biblioteca na hora.
+
+- `cinema-livre` — filmes abertos da Blender e domínio público
+- `streams-hls` — fluxos HLS públicos
+- `canais-gratis` — Tubi, Pluto TV e Plex
+- `archive-classicos` — coleções do Internet Archive
 
 ## Fontes
 
@@ -29,7 +39,7 @@ seus próprios links/arquivos em **+ ADICIONAR**.
 
 ## Instalar no celular
 
-1. Copie `DragonPlay-1.5.0.apk` para o aparelho.
+1. Copie `DragonPlay-1.6.0.apk` para o aparelho.
 2. Permita “instalar de fontes desconhecidas” para o gerenciador de arquivos.
 3. Abra o APK e instale.
 
@@ -57,9 +67,9 @@ keytool -genkeypair -keystore dragonplay.keystore -alias dragonplay ^
   -keyalg RSA -keysize 2048 -validity 10000 -storepass dragonplay123 -keypass dragonplay123 ^
   -dname "CN=Dragon Play, OU=Dragon, O=Dragon, L=BR, ST=BR, C=BR"
 
-zipalign -f -p 4 app\build\outputs\apk\release\app-release-unsigned.apk DragonPlay-1.5.0.apk
+zipalign -f -p 4 app\build\outputs\apk\release\app-release-unsigned.apk DragonPlay-1.6.0.apk
 apksigner sign --ks dragonplay.keystore --ks-pass pass:dragonplay123 ^
-  --key-pass pass:dragonplay123 --out DragonPlay-1.5.0.apk DragonPlay-1.5.0.apk
+  --key-pass pass:dragonplay123 --out DragonPlay-1.6.0.apk DragonPlay-1.6.0.apk
 ```
 
 Guarde o `dragonplay.keystore`: sem ele você não consegue atualizar o app instalado.
@@ -68,13 +78,17 @@ Guarde o `dragonplay.keystore`: sem ele você não consegue atualizar o app inst
 
 - `app/src/main/java/com/dragon/play/MainActivity.kt` — shell com barra lateral, continuar assistindo, associados, busca e adicionar
 - `CardAdapter.kt` — cards com capa, progresso e foco para TV
+- `StoreActivity.kt` — loja de extensões (instalar/remover/atualizar)
+- `ExtAdapter.kt` — cards da loja
+- `Extensions.kt` — índice, instalação e itens das extensões
 - `PlayerActivity.kt` — player Media3 com retomada
-- `ReaderActivity.kt` — leitor de novels
 - `Catalog.kt` — catálogo, favoritos, progresso, histórico e itens locais
-- `CoverLoader.kt` — capas reais (Archive/iTunes/AniList/Open Library/favicon) + `RemoteCatalog`
+- `CoverLoader.kt` — capas reais (Archive/iTunes/favicon) + `RemoteCatalog`
 - `app/src/main/assets/catalog.json` — catálogo embutido
-- `app/src/main/assets/networks.json` — canais, fontes e streams da aba REDES
-- `app/src/main/assets/free_catalog.json` — catálogo da aba GRÁTIS (29 títulos)
+- `app/src/main/assets/networks.json` — coleções de canais
+- `app/src/main/assets/free_catalog.json` — catálogo grátis embutido
+- `app/src/main/assets/extensions.json` — índice da loja (fallback offline)
+- `extensions.json` + `extensions/` (raiz) — índice e pacotes publicados no GitHub
 - `catalog.json` (raiz) — catálogo remoto sincronizado pelo app
 - `res/layout/` — telas e diálogos
 

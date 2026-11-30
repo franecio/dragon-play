@@ -54,7 +54,8 @@ class MainActivity : AppCompatActivity() {
         val mine: Boolean = false,
         val history: Boolean = false,
         val free: Boolean = false,
-        val group: String = "CATÁLOGO"
+        val group: String = "CATÁLOGO",
+        val action: String? = null
     )
 
     private val navList = listOf(
@@ -62,6 +63,7 @@ class MainActivity : AppCompatActivity() {
         Nav(null, "CONTINUAR", history = true),
         Nav("movie", "FILMES"),
         Nav("series", "SÉRIES"),
+        Nav(null, "LOJA", group = "EXTRAS", action = "store"),
         Nav(null, "FAVORITOS", favorites = true, group = "BIBLIOTECA"),
         Nav(null, "MINHA MÍDIA", mine = true, group = "BIBLIOTECA")
     )
@@ -251,6 +253,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun selectTab(index: Int) {
+        val nav = navList[index]
+        if (nav.action == "store") {
+            startActivity(Intent(this, StoreActivity::class.java))
+            return
+        }
         if (index == selected && !compact) {
             updateNav()
             reload(focusContent = true)
@@ -289,8 +296,7 @@ class MainActivity : AppCompatActivity() {
             search.text.toString(),
             nav.favorites,
             nav.mine,
-            nav.history,
-            nav.free
+            nav.history
         )
         adapter.submit(list)
         empty.visibility = if (list.isEmpty()) View.VISIBLE else View.GONE
@@ -436,16 +442,10 @@ class MainActivity : AppCompatActivity() {
         dialog.findViewById<TextView>(R.id.dDesc).text =
             item.desc.ifBlank { "Sem descrição." }
         val play = dialog.findViewById<Button>(R.id.dPlay)
-        play.text = when {
-            item.type == "novel" -> "LER"
-            item.web -> "ABRIR SITE OFICIAL"
-            else -> "ASSISTIR"
-        }
+        play.text = if (item.web) "ABRIR SITE OFICIAL" else "ASSISTIR"
         play.setOnClickListener {
             dialog.dismiss()
-            if (item.web) openWeb(item.url)
-            else if (item.type == "novel") openReader(item)
-            else openPlayer(item)
+            if (item.web) openWeb(item.url) else openPlayer(item)
         }
         val fav = dialog.findViewById<Button>(R.id.dFav)
         fav.text = if (store.isFavorite(item.id)) "★  FAVORITO" else "☆  FAVORITAR"
@@ -468,14 +468,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun openPlayer(item: CatalogItem) {
         startActivity(Intent(this, PlayerActivity::class.java).apply {
-            putExtra("id", item.id)
-            putExtra("title", item.title)
-            putExtra("url", normalize(item.url))
-        })
-    }
-
-    private fun openReader(item: CatalogItem) {
-        startActivity(Intent(this, ReaderActivity::class.java).apply {
             putExtra("id", item.id)
             putExtra("title", item.title)
             putExtra("url", normalize(item.url))

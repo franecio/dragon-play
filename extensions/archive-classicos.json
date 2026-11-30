@@ -1,0 +1,29 @@
+[
+  {
+    "id": "ext-archive-features",
+    "title": "Longas em domínio público",
+    "type": "movie",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/feature_films",
+    "desc": "Coleção de filmes clássicos liberados.",
+    "web": true
+  },
+  {
+    "id": "ext-archive-tv",
+    "title": "TV clássica em domínio público",
+    "type": "series",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/classic_tv",
+    "desc": "Episódios antigos de domínio público.",
+    "web": true
+  },
+  {
+    "id": "ext-archive-animation",
+    "title": "Animação clássica",
+    "type": "movie",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/more_animation",
+    "desc": "Curtas de animação liberados.",
+    "web": true
+  }
+]

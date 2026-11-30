@@ -1,0 +1,74 @@
+[
+  {
+    "id": "ext-cinema-bbb",
+    "title": "Big Buck Bunny",
+    "type": "movie",
+    "source": "Blender Open Movies · CC-BY",
+    "url": "https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4",
+    "desc": "Curta aberto da Blender Foundation (2008).",
+    "web": false
+  },
+  {
+    "id": "ext-cinema-elephants",
+    "title": "Elephants Dream",
+    "type": "movie",
+    "source": "Blender Open Movies · CC-BY",
+    "url": "https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4",
+    "desc": "Primeiro filme aberto da Blender Foundation (2006).",
+    "web": false
+  },
+  {
+    "id": "ext-cinema-sintel",
+    "title": "Sintel",
+    "type": "movie",
+    "source": "Blender Open Movies · CC-BY",
+    "url": "https://archive.org/download/Sintel/sintel-2048-surround.mp4",
+    "desc": "Fantasia aberta da Blender Foundation (2010), áudio surround.",
+    "web": false
+  },
+  {
+    "id": "ext-cinema-bbb-trailer",
+    "title": "Big Buck Bunny — Trailer 1080p",
+    "type": "movie",
+    "source": "Blender Open Movies · CC-BY",
+    "url": "https://download.blender.org/peach/trailer/trailer_1080p.mov",
+    "desc": "Trailer oficial em alta definição do curta aberto.",
+    "web": false
+  },
+  {
+    "id": "ext-cinema-sintel-trailer",
+    "title": "Sintel — Trailer 720p",
+    "type": "movie",
+    "source": "Blender Open Movies · CC-BY",
+    "url": "https://download.blender.org/durian/trailer/sintel_trailer-720p.mp4",
+    "desc": "Trailer oficial do filme aberto Sintel.",
+    "web": false
+  },
+  {
+    "id": "ext-cinema-archive-films",
+    "title": "Cinema em domínio público",
+    "type": "movie",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/feature_films",
+    "desc": "Coleção de longas em domínio público. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "ext-cinema-archive-anim",
+    "title": "Animação em domínio público",
+    "type": "movie",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/more_animation",
+    "desc": "Curtas e animações liberados. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "ext-cinema-tubi",
+    "title": "Filmes grátis — Tubi",
+    "type": "movie",
+    "source": "Tubi · com anúncios",
+    "url": "https://tubitv.com/movies",
+    "desc": "Catálogo licenciado gratuito com anúncios.",
+    "web": true
+  }
+]

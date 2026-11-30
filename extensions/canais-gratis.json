@@ -1,0 +1,47 @@
+[
+  {
+    "id": "ext-canal-tubi-live",
+    "title": "TV ao vivo — Tubi",
+    "type": "series",
+    "source": "Tubi · com anúncios",
+    "url": "https://tubitv.com/live",
+    "desc": "Canais ao vivo licenciados e gratuitos.",
+    "web": true
+  },
+  {
+    "id": "ext-canal-tubi-series",
+    "title": "Séries — Tubi",
+    "type": "series",
+    "source": "Tubi · com anúncios",
+    "url": "https://tubitv.com/series",
+    "desc": "Séries licenciadas com anúncios.",
+    "web": true
+  },
+  {
+    "id": "ext-canal-pluto",
+    "title": "Pluto TV",
+    "type": "series",
+    "source": "Pluto TV · com anúncios",
+    "url": "https://pluto.tv/br/",
+    "desc": "Canais e catálogo licenciado gratuito.",
+    "web": true
+  },
+  {
+    "id": "ext-canal-plex",
+    "title": "Plex — filmes e séries",
+    "type": "movie",
+    "source": "Plex · com anúncios",
+    "url": "https://watch.plex.tv/pt-BR",
+    "desc": "Catálogo gratuito com anúncios.",
+    "web": true
+  },
+  {
+    "id": "ext-canal-plex-live",
+    "title": "Plex — TV ao vivo",
+    "type": "series",
+    "source": "Plex · com anúncios",
+    "url": "https://watch.plex.tv/live",
+    "desc": "Canais ao vivo gratuitos da Plex.",
+    "web": true
+  }
+]

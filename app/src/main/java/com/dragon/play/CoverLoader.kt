@@ -17,8 +17,6 @@ import java.util.concurrent.Executors
 /**
  * Busca capas reais em APIs públicas e sem chave:
  *  - filmes/séries : iTunes Search (artworkUrl100 -> 600x600)
- *  - animes        : AniList GraphQL (coverImage.large)
- *  - novels        : Open Library (cover_i)
  * Cache em memória (LruCache) + disco (cacheDir/covers).
  */
 class CoverLoader(context: Context) {
@@ -63,12 +61,10 @@ class CoverLoader(context: Context) {
     private fun fetch(item: CatalogItem): Bitmap? {
         return try {
             val art = archiveThumb(item.url)
-                ?: when (item.type) {
-                    "anime" -> anilist(item.title)
-                    "novel" -> openLibrary(item.title)
-                    "rede", "series" -> itunes(item.title, "tvShow")
-                        ?: favicon(item.url)
-                    else -> itunes(item.title, "movie") ?: favicon(item.url)
+                ?: if (item.type == "series") {
+                    itunes(item.title, "tvShow") ?: favicon(item.url)
+                } else {
+                    itunes(item.title, "movie") ?: favicon(item.url)
                 }
             if (art.isNullOrBlank()) null else download(art)
         } catch (_: Exception) {
@@ -98,28 +94,6 @@ class CoverLoader(context: Context) {
         val art = results.optJSONObject(0)?.optString("artworkUrl100") ?: return null
         if (art.isBlank()) return null
         return art.replace("100x100bb", "600x600bb")
-    }
-
-    private fun anilist(title: String): String? {
-        val query = "query(\$s: String){Media(search:\$s, type: ANIME){coverImage{large}}}"
-        val payload = JSONObject()
-            .put("query", query)
-            .put("variables", JSONObject().put("s", title))
-            .toString()
-        val body = http("https://graphql.anilist.co", "POST", payload) ?: return null
-        return JSONObject(body)
-            .optJSONObject("data")
-            ?.optJSONObject("Media")
-            ?.optJSONObject("coverImage")
-            ?.optString("large")
-    }
-
-    private fun openLibrary(title: String): String? {
-        val q = URLEncoder.encode(title, "UTF-8").replace("+", "%20")
-        val body = http("https://openlibrary.org/search.json?title=$q&limit=1", "GET", null) ?: return null
-        val docs = JSONObject(body).optJSONArray("docs") ?: return null
-        val cover = docs.optJSONObject(0)?.optInt("cover_i", 0) ?: 0
-        return if (cover > 0) "https://covers.openlibrary.org/b/id/$cover-L.jpg" else null
     }
 
     private fun http(url: String, method: String, body: String?): String? {

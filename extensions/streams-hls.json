@@ -1,0 +1,38 @@
+[
+  {
+    "id": "ext-hls-mux",
+    "title": "HLS Demo — Mux",
+    "type": "series",
+    "source": "Stream público · HLS",
+    "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "desc": "Fluxo HLS adaptativo público para testar o player.",
+    "web": false
+  },
+  {
+    "id": "ext-hls-shift",
+    "title": "HLS Shift — Mux",
+    "type": "series",
+    "source": "Stream público · HLS",
+    "url": "https://test-streams.mux.dev/pts_shift/master.m3u8",
+    "desc": "Fluxo HLS público com variação de segmentos.",
+    "web": false
+  },
+  {
+    "id": "ext-hls-tears",
+    "title": "Tears of Steel — HLS",
+    "type": "movie",
+    "source": "Unified Streaming · HLS",
+    "url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+    "desc": "Curta aberto da Blender Foundation em streaming HLS.",
+    "web": false
+  },
+  {
+    "id": "ext-hls-angel",
+    "title": "Angel One — HLS",
+    "type": "series",
+    "source": "Shaka Demo · HLS",
+    "url": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8",
+    "desc": "Fluxo HLS público usado em demos do player Shaka.",
+    "web": false
+  }
+]

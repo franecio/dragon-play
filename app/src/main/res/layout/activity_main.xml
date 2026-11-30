@@ -89,7 +89,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="4dp"
-            android:text="v1.5"
+            android:text="v1.6"
             android:textColor="#5C4A50"
             android:textSize="9sp"
             android:letterSpacing="0.12" />

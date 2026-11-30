@@ -1,0 +1,38 @@
+[
+  {
+    "id": "cinema-livre",
+    "name": "Cinema Livre",
+    "desc": "Filmes abertos da Blender Foundation e cinema em domínio público, com MP4 direto no player.",
+    "version": "1.0",
+    "url": "https://raw.githubusercontent.com/franecio/dragon-play/main/extensions/cinema-livre.json",
+    "tags": "filmes · domínio público · CC-BY",
+    "count": 8
+  },
+  {
+    "id": "streams-hls",
+    "name": "Streams HLS",
+    "desc": "Fluxos HLS públicos de demonstração para testar o player em celular e TV box.",
+    "version": "1.0",
+    "url": "https://raw.githubusercontent.com/franecio/dragon-play/main/extensions/streams-hls.json",
+    "tags": "séries · HLS · demo",
+    "count": 4
+  },
+  {
+    "id": "canais-gratis",
+    "name": "Canais Grátis",
+    "desc": "Tubi, Pluto TV e Plex: canais ao vivo e catálogo licenciado com anúncios.",
+    "version": "1.0",
+    "url": "https://raw.githubusercontent.com/franecio/dragon-play/main/extensions/canais-gratis.json",
+    "tags": "canais · filmes · séries",
+    "count": 5
+  },
+  {
+    "id": "archive-classicos",
+    "name": "Archive Clássicos",
+    "desc": "Coleções do Internet Archive: longas, TV clássica e animação em domínio público.",
+    "version": "1.0",
+    "url": "https://raw.githubusercontent.com/franecio/dragon-play/main/extensions/archive-classicos.json",
+    "tags": "clássicos · domínio público",
+    "count": 3
+  }
+]

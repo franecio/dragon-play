@@ -1,0 +1,91 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="@color/dragon_dark"
+    android:paddingStart="24dp"
+    android:paddingEnd="24dp"
+    android:paddingTop="18dp"
+    android:paddingBottom="14dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical">
+
+        <Button
+            android:id="@+id/extBack"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="‹ VOLTAR"
+            android:textSize="11sp"
+            android:textColor="@color/dragon_muted"
+            android:background="@drawable/bg_ghost" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="16dp"
+            android:text="LOJA DE EXTENSÕES"
+            android:textColor="@color/dragon_text"
+            android:textSize="18sp"
+            android:textStyle="bold"
+            android:letterSpacing="0.14" />
+
+        <Button
+            android:id="@+id/extRefresh"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="ATUALIZAR"
+            android:textSize="10.5sp"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_button"
+            android:paddingStart="14dp"
+            android:paddingEnd="14dp" />
+    </LinearLayout>
+
+    <TextView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:text="Pacotes de catálogo com filmes e séries. Instale, desinstale e o conteúdo entra na biblioteca."
+        android:textColor="@color/dragon_muted"
+        android:textSize="11.5sp" />
+
+    <TextView
+        android:id="@+id/extStatus"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:text=""
+        android:textColor="@color/dragon_red_soft"
+        android:textSize="11sp" />
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginTop="12dp">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/extList"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingBottom="20dp"
+            android:scrollbars="vertical" />
+
+        <TextView
+            android:id="@+id/extEmpty"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:gravity="center"
+            android:text="Nenhuma extensão disponível. Toque em ATUALIZAR."
+            android:textColor="@color/dragon_muted"
+            android:textSize="13sp"
+            android:visibility="gone" />
+    </FrameLayout>
+</LinearLayout>

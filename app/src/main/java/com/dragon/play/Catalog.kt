@@ -19,34 +19,14 @@ data class CatalogItem(
     fun typeLabel(): String = when (type) {
         "movie" -> "FILME"
         "series" -> "SÉRIE"
-        "anime" -> "ANIME"
-        "novel" -> "NOVEL"
-        "rede" -> "REDE"
         else -> "MÍDIA"
     }
 }
 
-class CatalogStore(private val context: Context) {
-    private val prefs = context.getSharedPreferences("dragon_play", Context.MODE_PRIVATE)
-    private val bundled: List<CatalogItem> by lazy { loadBundled() }
-    private val favorites: MutableSet<String> by lazy { loadFavorites().toMutableSet() }
+/** Leitura compartilhada dos JSONs de catálogo (embutido, remoto e extensões). */
+object CatalogJson {
 
-    private fun loadBundled(): List<CatalogItem> {
-        val catalog = readAsset("catalog.json")
-        val networks = readAsset("networks.json")
-        val free = readAsset("free_catalog.json")
-        return parseArray(catalog, false) + parseArray(networks, false) + parseArray(free, false)
-    }
-
-    private fun readAsset(name: String): String {
-        return try {
-            context.assets.open(name).bufferedReader().use { it.readText() }
-        } catch (_: Exception) {
-            "[]"
-        }
-    }
-
-    private fun parseArray(text: String, custom: Boolean): List<CatalogItem> {
+    fun parseArray(text: String, custom: Boolean = false): List<CatalogItem> {
         return try {
             val arr = JSONArray(text)
             (0 until arr.length()).map { parse(arr.getJSONObject(it), custom) }
@@ -55,7 +35,7 @@ class CatalogStore(private val context: Context) {
         }
     }
 
-    private fun parse(o: JSONObject, custom: Boolean): CatalogItem {
+    fun parse(o: JSONObject, custom: Boolean = false): CatalogItem {
         return CatalogItem(
             id = o.optString("id", UUID.randomUUID().toString()),
             title = o.optString("title", "Sem título"),
@@ -68,12 +48,36 @@ class CatalogStore(private val context: Context) {
             free = o.optBoolean("free", false)
         )
     }
+}
+
+class CatalogStore(private val context: Context) {
+    private val prefs = context.getSharedPreferences("dragon_play", Context.MODE_PRIVATE)
+    private val extensions = ExtensionStore(context)
+    private val bundled: List<CatalogItem> by lazy { loadBundled() }
+    private val favorites: MutableSet<String> by lazy { loadFavorites().toMutableSet() }
+
+    private fun loadBundled(): List<CatalogItem> {
+        val catalog = readAsset("catalog.json")
+        val networks = readAsset("networks.json")
+        val free = readAsset("free_catalog.json")
+        return CatalogJson.parseArray(catalog) +
+            CatalogJson.parseArray(networks) +
+            CatalogJson.parseArray(free)
+    }
+
+    private fun readAsset(name: String): String {
+        return try {
+            context.assets.open(name).bufferedReader().use { it.readText() }
+        } catch (_: Exception) {
+            "[]"
+        }
+    }
 
     private fun customItems(): List<CatalogItem> =
-        parseArray(prefs.getString("custom_items", "[]") ?: "[]", true)
+        CatalogJson.parseArray(prefs.getString("custom_items", "[]") ?: "[]", true)
 
     private fun remoteItems(): List<CatalogItem> =
-        parseArray(prefs.getString("remote_items", "[]") ?: "[]", false)
+        CatalogJson.parseArray(prefs.getString("remote_items", "[]") ?: "[]")
 
     private fun saveCustom(items: List<CatalogItem>) {
         val arr = JSONArray()
@@ -93,7 +97,7 @@ class CatalogStore(private val context: Context) {
 
     /** Guarda o catálogo remoto (JSON baixado do GitHub) e mescla na biblioteca. */
     fun saveRemote(text: String): Boolean {
-        val items = parseArray(text, false)
+        val items = CatalogJson.parseArray(text)
         if (items.isEmpty()) return false
         prefs.edit().putString("remote_items", text).apply()
         return true
@@ -117,17 +121,17 @@ class CatalogStore(private val context: Context) {
 
     private val visibleTypes = setOf("movie", "series")
 
-    fun all(): List<CatalogItem> = (customItems() + remoteItems() + bundled)
-        .distinctBy { it.id }
-        .filter { it.type in visibleTypes }
+    fun all(): List<CatalogItem> =
+        (customItems() + extensions.allItems() + remoteItems() + bundled)
+            .distinctBy { it.id }
+            .filter { it.type in visibleTypes }
 
     fun query(
         type: String?,
         text: String,
         favoritesOnly: Boolean,
         mineOnly: Boolean,
-        historyOnly: Boolean = false,
-        freeOnly: Boolean = false
+        historyOnly: Boolean = false
     ): List<CatalogItem> {
         val term = text.trim().lowercase()
         val base = if (historyOnly) continueWatching(200) else all()
@@ -135,10 +139,9 @@ class CatalogStore(private val context: Context) {
             val okType = type == null || item.type == type
             val okFav = !favoritesOnly || favorites.contains(item.id)
             val okMine = !mineOnly || item.custom
-            val okFree = !freeOnly || item.free
             val okText = term.isEmpty() || item.title.lowercase().contains(term) ||
                 item.desc.lowercase().contains(term) || item.source.lowercase().contains(term)
-            okType && okFav && okMine && okFree && okText
+            okType && okFav && okMine && okText
         }
     }
 
@@ -200,16 +203,6 @@ class CatalogStore(private val context: Context) {
 
     fun lastPlayed(id: String): Long = readJson("last_played").optLong(id, 0L)
 
-    /** Posição de leitura (scroll Y) fica separada do progresso de vídeo. */
-    fun saveScroll(id: String, y: Int) {
-        if (id.isEmpty()) return
-        val s = readJson("scroll")
-        s.put(id, y)
-        prefs.edit().putString("scroll", s.toString()).apply()
-    }
-
-    fun scrollY(id: String): Int = readJson("scroll").optInt(id, 0)
-
     /** Fração assistida de 0 a 1, ou 0 se não houver progresso útil. */
     fun progressFraction(id: String): Float {
         val pos = progress(id)
@@ -243,7 +236,7 @@ class CatalogStore(private val context: Context) {
         return clean.endsWith(".mp4") || clean.endsWith(".m3u8") ||
             clean.endsWith(".mkv") || clean.endsWith(".webm") ||
             clean.endsWith(".mp3") || clean.endsWith(".m4a") ||
-            clean.endsWith(".txt") || clean.endsWith(".epub") ||
+            clean.endsWith(".mov") ||
             url.startsWith("content://") || url.startsWith("file://")
     }
 }
