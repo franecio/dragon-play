@@ -2,7 +2,10 @@
 
 App Android nativo (Kotlin) para **celular e TV box**, tema preto e vermelho, com:
 
-- Catálogo em abas: **Tudo, Continuar, Grátis, Redes, Filmes, Séries, Animes, Novels, Favoritos, Minha mídia**
+- Interface com **barra lateral de navegação** (TV box/tablet) e faixa horizontal no celular
+- Seção **CONTINUAR ASSISTINDO** com cards horizontais e barra de progresso
+- Seção **MAIS ASSOCIADOS** por tipo, priorizando favoritos e títulos grátis
+- Catálogo em seções: **Início, Continuar, Grátis, Redes, Filmes, Séries, Animes, Novels, Favoritos, Minha mídia**
 - **REDES**: canais ao vivo, fontes públicas e streams HLS prontos para assistir
 - **GRÁTIS**: 29 títulos licenciados, em domínio público ou com anúncios, num só lugar
 - Player **ExoPlayer/Media3** com MP4, HLS (`.m3u8`), DASH e arquivos locais
@@ -27,7 +30,7 @@ seus próprios links/arquivos em **+ ADICIONAR**.
 
 ## Instalar no celular
 
-1. Copie `DragonPlay-1.3.0.apk` para o aparelho.
+1. Copie `DragonPlay-1.4.0.apk` para o aparelho.
 2. Permita “instalar de fontes desconhecidas” para o gerenciador de arquivos.
 3. Abra o APK e instale.
 
@@ -55,16 +58,16 @@ keytool -genkeypair -keystore dragonplay.keystore -alias dragonplay ^
   -keyalg RSA -keysize 2048 -validity 10000 -storepass dragonplay123 -keypass dragonplay123 ^
   -dname "CN=Dragon Play, OU=Dragon, O=Dragon, L=BR, ST=BR, C=BR"
 
-zipalign -f -p 4 app\build\outputs\apk\release\app-release-unsigned.apk DragonPlay-1.3.0.apk
+zipalign -f -p 4 app\build\outputs\apk\release\app-release-unsigned.apk DragonPlay-1.4.0.apk
 apksigner sign --ks dragonplay.keystore --ks-pass pass:dragonplay123 ^
-  --key-pass pass:dragonplay123 --out DragonPlay-1.3.0.apk DragonPlay-1.3.0.apk
+  --key-pass pass:dragonplay123 --out DragonPlay-1.4.0.apk DragonPlay-1.4.0.apk
 ```
 
 Guarde o `dragonplay.keystore`: sem ele você não consegue atualizar o app instalado.
 
 ## Estrutura
 
-- `app/src/main/java/com/dragon/play/MainActivity.kt` — catálogo, abas, busca, adicionar
+- `app/src/main/java/com/dragon/play/MainActivity.kt` — shell com barra lateral, continuar assistindo, associados, busca e adicionar
 - `CardAdapter.kt` — cards com capa, progresso e foco para TV
 - `PlayerActivity.kt` — player Media3 com retomada
 - `ReaderActivity.kt` — leitor de novels

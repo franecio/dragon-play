@@ -2,115 +2,275 @@
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:orientation="vertical"
-    android:background="@color/dragon_dark"
-    android:paddingStart="22dp"
-    android:paddingEnd="22dp"
-    android:paddingTop="14dp"
-    android:paddingBottom="10dp">
+    android:orientation="horizontal"
+    android:background="@color/dragon_dark">
 
+    <!-- Barra lateral (TV box, tablet, paisagem) -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="horizontal"
-        android:gravity="center_vertical">
-
-        <ImageView
-            android:layout_width="38dp"
-            android:layout_height="38dp"
-            android:src="@drawable/dragon"
-            android:contentDescription="@string/app_name" />
-
-        <LinearLayout
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:orientation="vertical"
-            android:layout_marginStart="10dp">
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="DRAGON PLAY"
-                android:textColor="@color/dragon_text"
-                android:textSize="17sp"
-                android:textStyle="bold"
-                android:letterSpacing="0.18" />
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="filmes · séries · animes · novels"
-                android:textColor="@color/dragon_muted"
-                android:textSize="10sp"
-                android:letterSpacing="0.06" />
-        </LinearLayout>
-
-        <Button
-            android:id="@+id/addBtn"
-            android:layout_width="wrap_content"
-            android:layout_height="42dp"
-            android:text="@string/add"
-            android:textSize="11sp"
-            android:textStyle="bold"
-            android:letterSpacing="0.08"
-            android:textColor="#FFFFFF"
-            android:background="@drawable/bg_button"
-            android:paddingStart="14dp"
-            android:paddingEnd="14dp"
-            android:focusable="true" />
-    </LinearLayout>
-
-    <EditText
-        android:id="@+id/search"
-        android:layout_width="match_parent"
-        android:layout_height="44dp"
-        android:layout_marginTop="12dp"
-        android:hint="@string/search_hint"
-        android:textColorHint="@color/dragon_dim"
-        android:textColor="@color/dragon_text"
-        android:textSize="13sp"
-        android:singleLine="true"
-        android:background="@drawable/bg_search"
+        android:id="@+id/sidebar"
+        android:layout_width="212dp"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        android:background="#0B0910"
         android:paddingStart="14dp"
         android:paddingEnd="14dp"
-        android:imeOptions="actionSearch"
-        android:inputType="text" />
-
-    <HorizontalScrollView
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:layout_marginTop="12dp"
-        android:scrollbars="none"
-        android:focusable="false">
+        android:paddingTop="18dp"
+        android:paddingBottom="16dp">
 
         <LinearLayout
-            android:id="@+id/tabs"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:orientation="horizontal" />
-    </HorizontalScrollView>
-
-    <FrameLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="1"
-        android:layout_marginTop="12dp">
-
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/grid"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:clipToPadding="false"
-            android:paddingBottom="26dp"
-            android:scrollbars="vertical" />
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <ImageView
+                android:layout_width="34dp"
+                android:layout_height="34dp"
+                android:src="@drawable/dragon"
+                android:contentDescription="@string/app_name" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="9dp"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="DRAGON"
+                    android:textColor="@color/dragon_text"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.16" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="PLAY"
+                    android:textColor="@color/dragon_red"
+                    android:textSize="15sp"
+                    android:textStyle="bold"
+                    android:letterSpacing="0.22" />
+            </LinearLayout>
+        </LinearLayout>
 
         <TextView
-            android:id="@+id/empty"
             android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:gravity="center"
-            android:text="@string/empty"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="22dp"
+            android:layout_marginBottom="6dp"
+            android:text="CATÁLOGO"
+            android:textColor="@color/dragon_dim"
+            android:textSize="9sp"
+            android:letterSpacing="0.18" />
+
+        <LinearLayout
+            android:id="@+id/nav"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <Space
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="grátis · domínio público · com anúncios"
+            android:textColor="#5C4A50"
+            android:textSize="9sp"
+            android:lineSpacingExtra="2dp" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:text="v1.4"
+            android:textColor="#5C4A50"
+            android:textSize="9sp"
+            android:letterSpacing="0.12" />
+    </LinearLayout>
+
+    <!-- Conteúdo -->
+    <LinearLayout
+        android:id="@+id/content"
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="10dp">
+
+        <!-- Navegação compacta (celular) -->
+        <HorizontalScrollView
+            android:id="@+id/navStrip"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none"
+            android:visibility="gone"
+            android:focusable="false">
+
+            <LinearLayout
+                android:id="@+id/navStripRow"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:id="@+id/sectionTitle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="INÍCIO"
+                android:textColor="@color/dragon_text"
+                android:textSize="19sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.14" />
+
+            <EditText
+                android:id="@+id/search"
+                android:layout_width="0dp"
+                android:layout_height="42dp"
+                android:layout_weight="1"
+                android:layout_marginStart="18dp"
+                android:hint="@string/search_hint"
+                android:textColorHint="@color/dragon_dim"
+                android:textColor="@color/dragon_text"
+                android:textSize="12.5sp"
+                android:singleLine="true"
+                android:background="@drawable/bg_search"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:imeOptions="actionSearch"
+                android:inputType="text" />
+
+            <Button
+                android:id="@+id/addBtn"
+                android:layout_width="wrap_content"
+                android:layout_height="42dp"
+                android:layout_marginStart="12dp"
+                android:text="@string/add"
+                android:textSize="11sp"
+                android:textStyle="bold"
+                android:letterSpacing="0.08"
+                android:textColor="#FFFFFF"
+                android:background="@drawable/bg_button"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:focusable="true" />
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/continueLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:text="CONTINUAR ASSISTINDO"
             android:textColor="@color/dragon_muted"
-            android:textSize="14sp"
-            android:visibility="gone" />
-    </FrameLayout>
+            android:textSize="10sp"
+            android:letterSpacing="0.16" />
+
+        <HorizontalScrollView
+            android:id="@+id/continueScroll"
+            android:layout_width="match_parent"
+            android:layout_height="176dp"
+            android:layout_marginTop="8dp"
+            android:scrollbars="none"
+            android:focusable="false">
+
+            <LinearLayout
+                android:id="@+id/continueRow"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/relatedLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:text="MAIS ASSOCIADOS"
+            android:textColor="@color/dragon_muted"
+            android:textSize="10sp"
+            android:letterSpacing="0.16" />
+
+        <HorizontalScrollView
+            android:id="@+id/relatedScroll"
+            android:layout_width="match_parent"
+            android:layout_height="176dp"
+            android:layout_marginTop="8dp"
+            android:scrollbars="none"
+            android:focusable="false">
+
+            <LinearLayout
+                android:id="@+id/relatedRow"
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent"
+                android:orientation="horizontal" />
+        </HorizontalScrollView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:orientation="horizontal"
+            android:gravity="center_vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CATÁLOGO"
+                android:textColor="@color/dragon_muted"
+                android:textSize="10sp"
+                android:letterSpacing="0.16" />
+
+            <TextView
+                android:id="@+id/countLabel"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:layout_marginStart="8dp"
+                android:text=""
+                android:textColor="@color/dragon_dim"
+                android:textSize="10sp" />
+        </LinearLayout>
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:layout_marginTop="8dp">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/grid"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingBottom="24dp"
+                android:scrollbars="vertical" />
+
+            <TextView
+                android:id="@+id/empty"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:gravity="center"
+                android:text="@string/empty"
+                android:textColor="@color/dragon_muted"
+                android:textSize="14sp"
+                android:visibility="gone" />
+        </FrameLayout>
+    </LinearLayout>
 </LinearLayout>
