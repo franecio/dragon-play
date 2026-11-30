@@ -1,0 +1,71 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:orientation="vertical"
+    android:background="@drawable/bg_card"
+    android:padding="22dp">
+
+    <TextView
+        android:id="@+id/dTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="@color/dragon_text"
+        android:textSize="20sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/dKind"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:textColor="@color/dragon_red"
+        android:textSize="10sp"
+        android:letterSpacing="0.12" />
+
+    <TextView
+        android:id="@+id/dDesc"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:textColor="@color/dragon_muted"
+        android:textSize="13sp"
+        android:lineSpacingExtra="3dp" />
+
+    <Button
+        android:id="@+id/dPlay"
+        android:layout_width="match_parent"
+        android:layout_height="48dp"
+        android:layout_marginTop="18dp"
+        android:text="@string/play"
+        android:textColor="#FFFFFF"
+        android:textStyle="bold"
+        android:background="@drawable/bg_button" />
+
+    <Button
+        android:id="@+id/dFav"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/favorite"
+        android:textColor="#FFFFFF"
+        android:background="@drawable/bg_ghost" />
+
+    <Button
+        android:id="@+id/dRemove"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/remove"
+        android:textColor="#FF8A93"
+        android:background="@drawable/bg_ghost" />
+
+    <Button
+        android:id="@+id/dClose"
+        android:layout_width="match_parent"
+        android:layout_height="44dp"
+        android:layout_marginTop="8dp"
+        android:text="@string/close"
+        android:textColor="@color/dragon_muted"
+        android:background="@drawable/bg_ghost" />
+</LinearLayout>

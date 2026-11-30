@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="DragonTheme" parent="Theme.AppCompat.NoActionBar">
+        <item name="android:windowBackground">@color/dragon_dark</item>
+        <item name="android:colorBackground">@color/dragon_dark</item>
+        <item name="colorPrimary">@color/dragon_red</item>
+        <item name="colorPrimaryDark">@color/dragon_dark</item>
+        <item name="colorAccent">@color/dragon_red</item>
+        <item name="android:textColorPrimary">@color/dragon_text</item>
+        <item name="android:statusBarColor">@color/dragon_dark</item>
+        <item name="android:navigationBarColor">@color/dragon_dark</item>
+    </style>
+</resources>

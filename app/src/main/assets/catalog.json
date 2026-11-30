@@ -1,0 +1,182 @@
+[
+  {
+    "id": "movie-big-buck-bunny",
+    "title": "Big Buck Bunny",
+    "type": "movie",
+    "source": "Blender Open Movies",
+    "url": "https://archive.org/download/BigBuckBunny_328/BigBuckBunny_512kb.mp4",
+    "desc": "Curta de animação em domínio criativo (CC-BY), 2008. Um coelho gigante enfrenta três roedores valentões.",
+    "web": false
+  },
+  {
+    "id": "movie-elephants-dream",
+    "title": "Elephants Dream",
+    "type": "movie",
+    "source": "Blender Open Movies",
+    "url": "https://archive.org/download/ElephantsDream/ed_1024_512kb.mp4",
+    "desc": "Primeiro filme aberto da Blender Foundation (CC-BY), 2006. Ficção surreal dentro de uma máquina infinita.",
+    "web": false
+  },
+  {
+    "id": "movie-sintel",
+    "title": "Sintel",
+    "type": "movie",
+    "source": "Blender Open Movies",
+    "url": "https://archive.org/download/Sintel/sintel-2048-surround.mp4",
+    "desc": "Fantasia aberta da Blender Foundation (CC-BY), 2010. Uma jovem cruza um mundo hostil atrás do dragão que criou.",
+    "web": false
+  },
+  {
+    "id": "series-demo-hls",
+    "title": "Série Demo HLS",
+    "type": "series",
+    "source": "Stream de teste",
+    "url": "https://test-streams.mux.dev/x36xhzz/x36xhzz.m3u8",
+    "desc": "Fluxo HLS público de teste. Serve para validar o player em celular e TV box com streams adaptativos.",
+    "web": false
+  },
+  {
+    "id": "movie-tubi",
+    "title": "Filmes grátis — Tubi",
+    "type": "movie",
+    "source": "Tubi",
+    "url": "https://tubitv.com/movies",
+    "desc": "Catálogo oficial e gratuito com anúncios. Abre no navegador; centenas de filmes licenciados.",
+    "web": true
+  },
+  {
+    "id": "movie-pluto",
+    "title": "Filmes grátis — Pluto TV",
+    "type": "movie",
+    "source": "Pluto TV",
+    "url": "https://pluto.tv/br/on-demand/category/movies",
+    "desc": "Filmes licenciados com anúncios, sem conta paga. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "movie-plex",
+    "title": "Filmes grátis — Plex",
+    "type": "movie",
+    "source": "Plex",
+    "url": "https://watch.plex.tv/pt-BR",
+    "desc": "Catálogo gratuito com anúncios da Plex. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "movie-archive",
+    "title": "Cinema público — Internet Archive",
+    "type": "movie",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/feature_films",
+    "desc": "Filmes em domínio público para assistir e baixar legalmente.",
+    "web": true
+  },
+  {
+    "id": "series-pluto",
+    "title": "Séries grátis — Pluto TV",
+    "type": "series",
+    "source": "Pluto TV",
+    "url": "https://pluto.tv/br/on-demand/category/series",
+    "desc": "Séries licenciadas com anúncios. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "series-tubi",
+    "title": "Séries grátis — Tubi",
+    "type": "series",
+    "source": "Tubi",
+    "url": "https://tubitv.com/series",
+    "desc": "Séries oficiais gratuitas com anúncios. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "series-plex",
+    "title": "Séries grátis — Plex",
+    "type": "series",
+    "source": "Plex",
+    "url": "https://watch.plex.tv/pt-BR/shows",
+    "desc": "Séries gratuitas com anúncios. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "anime-crunchyroll",
+    "title": "Animes grátis — Crunchyroll",
+    "type": "anime",
+    "source": "Crunchyroll",
+    "url": "https://www.crunchyroll.com/videos/alphabetical",
+    "desc": "Animes licenciados; catálogo gratuito com anúncios e simulcasts. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "anime-retrocrush",
+    "title": "Animes clássicos — RetroCrush",
+    "type": "anime",
+    "source": "RetroCrush",
+    "url": "https://www.retrocrush.tv/",
+    "desc": "Animes clássicos licenciados, gratuitos com anúncios. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "anime-pluto",
+    "title": "Animes — Pluto TV",
+    "type": "anime",
+    "source": "Pluto TV",
+    "url": "https://pluto.tv/br/on-demand/category/anime",
+    "desc": "Canais e títulos de anime licenciados. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "anime-tubi",
+    "title": "Animes — Tubi",
+    "type": "anime",
+    "source": "Tubi",
+    "url": "https://tubitv.com/category/anime",
+    "desc": "Animes licenciados com anúncios. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "novel-dom-casmurro",
+    "title": "Dom Casmurro",
+    "type": "novel",
+    "source": "Machado de Assis · Domínio público",
+    "url": "https://raw.githubusercontent.com/GITenberg/Dom-Casmurro_55752/master/55752-8.txt",
+    "desc": "Romance de Machado de Assis (1899), em domínio público. Leitura direta no app.",
+    "web": false
+  },
+  {
+    "id": "novel-alice",
+    "title": "Alice no País das Maravilhas",
+    "type": "novel",
+    "source": "Lewis Carroll · Domínio público",
+    "url": "https://raw.githubusercontent.com/GITenberg/Alice-s-Adventures-in-Wonderland_11/master/11-0.txt",
+    "desc": "Clássico de Lewis Carroll (1865), em domínio público. Texto em inglês.",
+    "web": false
+  },
+  {
+    "id": "novel-sherlock",
+    "title": "As Aventuras de Sherlock Holmes",
+    "type": "novel",
+    "source": "Arthur Conan Doyle · Domínio público",
+    "url": "https://raw.githubusercontent.com/GITenberg/The-Adventures-of-Sherlock-Holmes_1661/master/1661.txt",
+    "desc": "Coletânea de contos de Conan Doyle (1892), em domínio público.",
+    "web": false
+  },
+  {
+    "id": "novel-pride",
+    "title": "Orgulho e Preconceito",
+    "type": "novel",
+    "source": "Jane Austen · Domínio público",
+    "url": "https://raw.githubusercontent.com/GITenberg/Pride-and-Prejudice_1342/master/1342.txt",
+    "desc": "Romance de Jane Austen (1813), em domínio público.",
+    "web": false
+  },
+  {
+    "id": "novel-gutenberg",
+    "title": "Mais livros — Project Gutenberg",
+    "type": "novel",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/",
+    "desc": "Mais de 70 mil livros em domínio público. Abre no navegador.",
+    "web": true
+  }
+]

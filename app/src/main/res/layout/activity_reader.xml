@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="#0C0A10">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:padding="12dp"
+        android:background="#121016">
+
+        <Button
+            android:id="@+id/backBtn"
+            android:layout_width="wrap_content"
+            android:layout_height="40dp"
+            android:text="◀"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_ghost"
+            android:minWidth="48dp" />
+
+        <TextView
+            android:id="@+id/readerTitle"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:layout_marginStart="12dp"
+            android:maxLines="1"
+            android:ellipsize="end"
+            android:textColor="@color/dragon_text"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/fontDown"
+            android:layout_width="44dp"
+            android:layout_height="40dp"
+            android:text="A−"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_ghost" />
+
+        <Button
+            android:id="@+id/fontUp"
+            android:layout_width="44dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="6dp"
+            android:text="A+"
+            android:textColor="#FFFFFF"
+            android:background="@drawable/bg_ghost" />
+    </LinearLayout>
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:paddingStart="22dp"
+        android:paddingEnd="22dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="40dp"
+        android:scrollbars="vertical">
+
+        <TextView
+            android:id="@+id/readerText"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="#E9E2E5"
+            android:textSize="17sp"
+            android:lineSpacingExtra="6dp"
+            android:textIsSelectable="true" />
+    </ScrollView>
+</LinearLayout>

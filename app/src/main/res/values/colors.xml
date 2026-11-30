@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="dragon_dark">#08080C</color>
+    <color name="dragon_panel">#121016</color>
+    <color name="dragon_panel2">#1A1016</color>
+    <color name="dragon_red">#E50914</color>
+    <color name="dragon_red_soft">#FF2633</color>
+    <color name="dragon_line">#2C171D</color>
+    <color name="dragon_line_hot">#5C1520</color>
+    <color name="dragon_text">#F7F2F3</color>
+    <color name="dragon_muted">#A89AA0</color>
+    <color name="dragon_dim">#8D7F85</color>
+</resources>
