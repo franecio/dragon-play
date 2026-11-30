@@ -42,6 +42,7 @@ class MainActivity : AppCompatActivity() {
     private val tabList = listOf(
         Tab(null, "TUDO"),
         Tab(null, "CONTINUAR", history = true),
+        Tab("rede", "REDES"),
         Tab("movie", "FILMES"),
         Tab("series", "SÉRIES"),
         Tab("anime", "ANIMES"),

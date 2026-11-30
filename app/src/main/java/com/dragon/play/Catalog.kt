@@ -20,6 +20,7 @@ data class CatalogItem(
         "series" -> "SÉRIE"
         "anime" -> "ANIME"
         "novel" -> "NOVEL"
+        "rede" -> "REDE"
         else -> "MÍDIA"
     }
 }
@@ -30,11 +31,16 @@ class CatalogStore(private val context: Context) {
     private val favorites: MutableSet<String> by lazy { loadFavorites().toMutableSet() }
 
     private fun loadBundled(): List<CatalogItem> {
+        val catalog = readAsset("catalog.json")
+        val networks = readAsset("networks.json")
+        return parseArray(catalog, false) + parseArray(networks, false)
+    }
+
+    private fun readAsset(name: String): String {
         return try {
-            val text = context.assets.open("catalog.json").bufferedReader().use { it.readText() }
-            parseArray(text, false)
+            context.assets.open(name).bufferedReader().use { it.readText() }
         } catch (_: Exception) {
-            emptyList()
+            "[]"
         }
     }
 

@@ -62,16 +62,32 @@ class CoverLoader(context: Context) {
 
     private fun fetch(item: CatalogItem): Bitmap? {
         return try {
-            val art = when (item.type) {
-                "anime" -> anilist(item.title)
-                "novel" -> openLibrary(item.title)
-                "series" -> itunes(item.title, "tvShow")
-                else -> itunes(item.title, "movie")
-            }
+            val art = archiveThumb(item.url)
+                ?: when (item.type) {
+                    "anime" -> anilist(item.title)
+                    "novel" -> openLibrary(item.title)
+                    "rede", "series" -> itunes(item.title, "tvShow")
+                        ?: favicon(item.url)
+                    else -> itunes(item.title, "movie") ?: favicon(item.url)
+                }
             if (art.isNullOrBlank()) null else download(art)
         } catch (_: Exception) {
             null
         }
+    }
+
+    /** Internet Archive publica uma miniatura para cada item: /services/img/<identifier>. */
+    private fun archiveThumb(url: String): String? {
+        val regex = Regex("archive\\.org/download/([^/]+)/")
+        val id = regex.find(url)?.groupValues?.getOrNull(1) ?: return null
+        return if (id.isBlank()) null else "https://archive.org/services/img/$id"
+    }
+
+    /** Último recurso para links de serviços: favicon do domínio. */
+    private fun favicon(url: String): String? {
+        val host = java.net.URI(url).host ?: return null
+        if (host.isBlank()) return null
+        return "https://www.google.com/s2/favicons?domain=$host&sz=256"
     }
 
     private fun itunes(title: String, media: String): String? {

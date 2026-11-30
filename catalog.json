@@ -106,5 +106,113 @@
     "url": "https://raw.githubusercontent.com/GITenberg/Pride-and-Prejudice_1342/master/1342.txt",
     "desc": "Romance de 1813 em domínio público, leitura direta no app.",
     "web": false
+  },
+  {
+    "id": "rede-hls-mux",
+    "title": "HLS Demo — Mux",
+    "type": "rede",
+    "source": "Stream público · HLS",
+    "url": "https://test-streams.mux.dev/pts_shift/master.m3u8",
+    "desc": "Fluxo HLS adaptativo público para testar o player em celular e TV box.",
+    "web": false
+  },
+  {
+    "id": "rede-hls-tears",
+    "title": "Tears of Steel — HLS",
+    "type": "rede",
+    "source": "Unified Streaming · HLS",
+    "url": "https://demo.unified-streaming.com/k8s/features/stable/video/tears-of-steel/tears-of-steel.ism/.m3u8",
+    "desc": "Curta aberto da Blender Foundation transmitido por HLS.",
+    "web": false
+  },
+  {
+    "id": "rede-hls-shaka",
+    "title": "Angel One — HLS",
+    "type": "rede",
+    "source": "Shaka Demo · HLS",
+    "url": "https://storage.googleapis.com/shaka-demo-assets/angel-one-hls/hls.m3u8",
+    "desc": "Fluxo HLS público usado em demos do player Shaka.",
+    "web": false
+  },
+  {
+    "id": "rede-tubi-live",
+    "title": "TV ao vivo — Tubi",
+    "type": "rede",
+    "source": "Tubi",
+    "url": "https://tubitv.com/live",
+    "desc": "Canais ao vivo licenciados e gratuitos com anúncios. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "rede-tubi-filmes",
+    "title": "Filmes — Tubi",
+    "type": "rede",
+    "source": "Tubi",
+    "url": "https://tubitv.com/movies",
+    "desc": "Catálogo de filmes gratuitos com anúncios. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "rede-tubi-series",
+    "title": "Séries — Tubi",
+    "type": "rede",
+    "source": "Tubi",
+    "url": "https://tubitv.com/series",
+    "desc": "Séries licenciadas gratuitas com anúncios. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "rede-pluto",
+    "title": "Pluto TV — filmes",
+    "type": "rede",
+    "source": "Pluto TV",
+    "url": "https://pluto.tv/br/on-demand/category/movies",
+    "desc": "Canais e filmes licenciados gratuitos. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "rede-plex-live",
+    "title": "Plex — TV ao vivo",
+    "type": "rede",
+    "source": "Plex",
+    "url": "https://watch.plex.tv/live",
+    "desc": "Canais ao vivo gratuitos da Plex. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "rede-crunchyroll",
+    "title": "Crunchyroll — animes",
+    "type": "rede",
+    "source": "Crunchyroll",
+    "url": "https://www.crunchyroll.com/videos/alphabetical",
+    "desc": "Animes licenciados, com seleção gratuita e anúncios. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "rede-retrocrush",
+    "title": "RetroCrush — clássicos",
+    "type": "rede",
+    "source": "RetroCrush",
+    "url": "https://www.retrocrush.tv/",
+    "desc": "Animes clássicos licenciados, gratuitos com anúncios. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "rede-archive",
+    "title": "Internet Archive — filmes",
+    "type": "rede",
+    "source": "Internet Archive",
+    "url": "https://archive.org/details/feature_films",
+    "desc": "Cinema em domínio público. Abre no navegador.",
+    "web": true
+  },
+  {
+    "id": "rede-gutenberg",
+    "title": "Project Gutenberg — livros",
+    "type": "rede",
+    "source": "Project Gutenberg",
+    "url": "https://www.gutenberg.org/ebooks/",
+    "desc": "Mais de 70 mil livros em domínio público. Abre no navegador.",
+    "web": true
   }
 ]
