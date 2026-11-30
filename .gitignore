@@ -6,6 +6,7 @@ app/build/
 # Android
 local.properties
 *.apk
+*.idsig
 *.aab
 *.ap_
 *.dex
