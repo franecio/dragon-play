@@ -115,7 +115,11 @@ class CatalogStore(private val context: Context) {
         prefs.edit().putString("favorites", JSONArray(favorites.toList()).toString()).apply()
     }
 
-    fun all(): List<CatalogItem> = (customItems() + remoteItems() + bundled).distinctBy { it.id }
+    private val visibleTypes = setOf("movie", "series")
+
+    fun all(): List<CatalogItem> = (customItems() + remoteItems() + bundled)
+        .distinctBy { it.id }
+        .filter { it.type in visibleTypes }
 
     fun query(
         type: String?,

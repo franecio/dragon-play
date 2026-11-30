@@ -5,9 +5,8 @@ App Android nativo (Kotlin) para **celular e TV box**, tema preto e vermelho, co
 - Interface com **barra lateral de navegação** (TV box/tablet) e faixa horizontal no celular
 - Seção **CONTINUAR ASSISTINDO** com cards horizontais e barra de progresso
 - Seção **MAIS ASSOCIADOS** por tipo, priorizando favoritos e títulos grátis
-- Catálogo em seções: **Início, Continuar, Grátis, Redes, Filmes, Séries, Animes, Novels, Favoritos, Minha mídia**
-- **REDES**: canais ao vivo, fontes públicas e streams HLS prontos para assistir
-- **GRÁTIS**: 29 títulos licenciados, em domínio público ou com anúncios, num só lugar
+- Menu **só de filmes e séries**: **Início, Continuar, Filmes, Séries, Favoritos, Minha mídia**
+- **REDES** e **GRÁTIS** saíram do menu nesta versão focada (a v1.4 continua disponível)
 - Player **ExoPlayer/Media3** com MP4, HLS (`.m3u8`), DASH e arquivos locais
 - Leitor de novels **.txt / .epub sem DRM** com ajuste de fonte e retomada de leitura
 - Busca, favoritos, **histórico “Continuar assistindo”** com barra de progresso
@@ -22,15 +21,15 @@ App Android nativo (Kotlin) para **celular e TV box**, tema preto e vermelho, co
 O catálogo embutido usa apenas conteúdo legal:
 
 - Filmes abertos da Blender Foundation (CC-BY) e cinema em domínio público
-- Links oficiais de serviços gratuitos com anúncios (Tubi, Pluto TV, Plex, Crunchyroll, RetroCrush)
-- Livros do Project Gutenberg em domínio público
+- Links oficiais de serviços gratuitos com anúncios (Tubi, Pluto TV, Plex)
+- Streams HLS públicos de demonstração para séries
 
 O app **não** embute torrent, indexador ou scraper de sites piratas. Você pode adicionar
 seus próprios links/arquivos em **+ ADICIONAR**.
 
 ## Instalar no celular
 
-1. Copie `DragonPlay-1.4.0.apk` para o aparelho.
+1. Copie `DragonPlay-1.5.0.apk` para o aparelho.
 2. Permita “instalar de fontes desconhecidas” para o gerenciador de arquivos.
 3. Abra o APK e instale.
 
@@ -58,9 +57,9 @@ keytool -genkeypair -keystore dragonplay.keystore -alias dragonplay ^
   -keyalg RSA -keysize 2048 -validity 10000 -storepass dragonplay123 -keypass dragonplay123 ^
   -dname "CN=Dragon Play, OU=Dragon, O=Dragon, L=BR, ST=BR, C=BR"
 
-zipalign -f -p 4 app\build\outputs\apk\release\app-release-unsigned.apk DragonPlay-1.4.0.apk
+zipalign -f -p 4 app\build\outputs\apk\release\app-release-unsigned.apk DragonPlay-1.5.0.apk
 apksigner sign --ks dragonplay.keystore --ks-pass pass:dragonplay123 ^
-  --key-pass pass:dragonplay123 --out DragonPlay-1.4.0.apk DragonPlay-1.4.0.apk
+  --key-pass pass:dragonplay123 --out DragonPlay-1.5.0.apk DragonPlay-1.5.0.apk
 ```
 
 Guarde o `dragonplay.keystore`: sem ele você não consegue atualizar o app instalado.

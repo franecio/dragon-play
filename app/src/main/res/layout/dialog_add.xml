@@ -19,7 +19,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="4dp"
-        android:text="Link direto MP4/HLS, arquivo de vídeo, .txt ou .epub (DRM-free)."
+        android:text="Link direto MP4/HLS ou arquivo de vídeo do aparelho."
         android:textColor="@color/dragon_muted"
         android:textSize="11sp" />
 

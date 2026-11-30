@@ -60,12 +60,8 @@ class MainActivity : AppCompatActivity() {
     private val navList = listOf(
         Nav(null, "INÍCIO"),
         Nav(null, "CONTINUAR", history = true),
-        Nav(null, "GRÁTIS", free = true),
-        Nav("rede", "REDES"),
         Nav("movie", "FILMES"),
         Nav("series", "SÉRIES"),
-        Nav("anime", "ANIMES"),
-        Nav("novel", "NOVELS"),
         Nav(null, "FAVORITOS", favorites = true, group = "BIBLIOTECA"),
         Nav(null, "MINHA MÍDIA", mine = true, group = "BIBLIOTECA")
     )
@@ -519,7 +515,7 @@ class MainActivity : AppCompatActivity() {
         addUrlField = url
 
         val kindsBar = dialog.findViewById<LinearLayout>(R.id.aKinds)
-        val kinds = listOf("movie" to "FILME", "series" to "SÉRIE", "anime" to "ANIME", "novel" to "NOVEL")
+        val kinds = listOf("movie" to "FILME", "series" to "SÉRIE")
         var kind = "movie"
         val kindViews = mutableListOf<TextView>()
 
@@ -563,12 +559,7 @@ class MainActivity : AppCompatActivity() {
                 err.text = "Preencha nome e link/arquivo."
                 return@setOnClickListener
             }
-            var finalKind = kind
-            val lower = u.lowercase()
-            if (finalKind == "movie" && (lower.contains(".txt") || lower.contains(".epub"))) {
-                finalKind = "novel"
-            }
-            store.addCustom(t, u, finalKind, desc.text.toString().trim())
+            store.addCustom(t, u, kind, desc.text.toString().trim())
             dialog.dismiss()
             selected = navList.indexOfFirst { it.mine }
             updateNav()
